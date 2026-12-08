@@ -1,0 +1,6 @@
+name = "tournamentUniversal"
+version = "0.1.0"
+defaultTargets = ["TournamentUniversal"]
+
+[[lean_lib]]
+name = "TournamentUniversal"

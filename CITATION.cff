@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: "If you use this software or its computational results, please cite this repository and note the exact Git commit."
+title: "Minimum order of a 7-universal tournament"
+type: software
+date-released: "2026-12-08"
+authors:
+  - name: "Yanze6767 Research"
+    website: "https://github.com/Yanze6767"
+repository-code: "https://github.com/Yanze6767/tournament-universal-7"
+url: "https://github.com/Yanze6767/tournament-universal-7"
+abstract: "Computational proof, search records, and Lean formalizations for the minimum order of a 7-universal tournament."

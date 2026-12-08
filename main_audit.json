@@ -1,0 +1,206 @@
+{
+  "mode": "all",
+  "closed_templates": 11,
+  "templates": 11,
+  "closed_template_ids": [
+    "reg-1-00",
+    "reg-2-01",
+    "reg-2-02",
+    "reg-2-03",
+    "reg-3-04",
+    "reg-3-05",
+    "reg-3-06",
+    "reg-3-07",
+    "reg-4-08",
+    "reg-4-09",
+    "reg-4-10"
+  ],
+  "checked": 35687451,
+  "coverage": [
+    {
+      "anchor": "reg-1-00",
+      "free": 36,
+      "closed_shards": 2048,
+      "total_shards": 2048,
+      "best": 439,
+      "checked": 77487
+    },
+    {
+      "anchor": "reg-2-01",
+      "free": 37,
+      "closed_shards": 4096,
+      "total_shards": 4096,
+      "best": 444,
+      "checked": 1639081
+    },
+    {
+      "anchor": "reg-2-02",
+      "free": 37,
+      "closed_shards": 4096,
+      "total_shards": 4096,
+      "best": 446,
+      "checked": 1876435
+    },
+    {
+      "anchor": "reg-2-03",
+      "free": 37,
+      "closed_shards": 4096,
+      "total_shards": 4096,
+      "best": 444,
+      "checked": 5269908
+    },
+    {
+      "anchor": "reg-3-04",
+      "free": 39,
+      "closed_shards": 16384,
+      "total_shards": 16384,
+      "best": 446,
+      "checked": 2693990
+    },
+    {
+      "anchor": "reg-3-05",
+      "free": 39,
+      "closed_shards": 16384,
+      "total_shards": 16384,
+      "best": 448,
+      "checked": 4683612
+    },
+    {
+      "anchor": "reg-3-06",
+      "free": 39,
+      "closed_shards": 16384,
+      "total_shards": 16384,
+      "best": 446,
+      "checked": 4523905
+    },
+    {
+      "anchor": "reg-3-07",
+      "free": 39,
+      "closed_shards": 16384,
+      "total_shards": 16384,
+      "best": 448,
+      "checked": 1586276
+    },
+    {
+      "anchor": "reg-4-08-C000",
+      "free": 36,
+      "closed_shards": 2048,
+      "total_shards": 2048,
+      "best": 445,
+      "checked": 451592
+    },
+    {
+      "anchor": "reg-4-08-C100",
+      "free": 36,
+      "closed_shards": 2048,
+      "total_shards": 2048,
+      "best": 445,
+      "checked": 97134
+    },
+    {
+      "anchor": "reg-4-08-C110",
+      "free": 36,
+      "closed_shards": 2048,
+      "total_shards": 2048,
+      "best": 445,
+      "checked": 96213
+    },
+    {
+      "anchor": "reg-4-08-C111",
+      "free": 36,
+      "closed_shards": 2048,
+      "total_shards": 2048,
+      "best": 445,
+      "checked": 232737
+    },
+    {
+      "anchor": "reg-4-08-T",
+      "free": 39,
+      "closed_shards": 16384,
+      "total_shards": 16384,
+      "best": 449,
+      "checked": 5179292
+    },
+    {
+      "anchor": "reg-4-09-C000",
+      "free": 35,
+      "closed_shards": 1024,
+      "total_shards": 1024,
+      "best": 443,
+      "checked": 199742
+    },
+    {
+      "anchor": "reg-4-09-C100",
+      "free": 35,
+      "closed_shards": 1024,
+      "total_shards": 1024,
+      "best": 443,
+      "checked": 102102
+    },
+    {
+      "anchor": "reg-4-09-C110",
+      "free": 35,
+      "closed_shards": 1024,
+      "total_shards": 1024,
+      "best": 447,
+      "checked": 90012
+    },
+    {
+      "anchor": "reg-4-09-C111",
+      "free": 35,
+      "closed_shards": 1024,
+      "total_shards": 1024,
+      "best": 443,
+      "checked": 131562
+    },
+    {
+      "anchor": "reg-4-09-T",
+      "free": 38,
+      "closed_shards": 8192,
+      "total_shards": 8192,
+      "best": 447,
+      "checked": 3572710
+    },
+    {
+      "anchor": "reg-4-10-C000",
+      "free": 35,
+      "closed_shards": 1024,
+      "total_shards": 1024,
+      "best": 443,
+      "checked": 195504
+    },
+    {
+      "anchor": "reg-4-10-C100",
+      "free": 35,
+      "closed_shards": 1024,
+      "total_shards": 1024,
+      "best": 442,
+      "checked": 59562
+    },
+    {
+      "anchor": "reg-4-10-C110",
+      "free": 35,
+      "closed_shards": 1024,
+      "total_shards": 1024,
+      "best": 445,
+      "checked": 64402
+    },
+    {
+      "anchor": "reg-4-10-C111",
+      "free": 35,
+      "closed_shards": 1024,
+      "total_shards": 1024,
+      "best": 444,
+      "checked": 123868
+    },
+    {
+      "anchor": "reg-4-10-T",
+      "free": 38,
+      "closed_shards": 8192,
+      "total_shards": 8192,
+      "best": 446,
+      "checked": 2740325
+    }
+  ],
+  "audited_label_count": 2097152
+}
