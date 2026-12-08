@@ -1,0 +1,110 @@
+\section{Reduction to anchor templates}
+\label{sec:cases}
+
+Let \(P\) and \(C\) be the Paley and carousel tournaments of order seven.
+Both have vertex set \(\mathbb Z/7\mathbb Z\), and the arc \(i\to j\) is
+present when \(j-i\) belongs to \(\{1,2,4\}\) for \(P\) and to
+\(\{1,2,3\}\) for \(C\). A 7-universal tournament must contain an induced
+copy of each. Choose one copy of each in a hypothetical 13-vertex host.
+If their intersection has size \(r\), their union has size \(14-r\leq13\).
+In particular \(r\geq1\).
+
+\paragraph{Enumeration of overlaps.}
+An overlap of size \(r\) is the graph of an arc-preserving bijection
+between an \(r\)-set in \(P\) and an \(r\)-set in \(C\). We enumerate
+these partial bijections by pairing each increasing list
+\(i_1<\cdots<i_r\) in \(P\) with every ordered list of distinct labels
+\((j_1,\ldots,j_r)\) in \(C\). The pair is retained
+exactly when \(i_a\to i_b\) is an arc of \(P\) if and only if
+\(j_a\to j_b\) is an arc of \(C\) for every \(a<b\).
+This procedure examines every possible overlap, including those with
+\(r\geq 5\).
+
+An automorphism of either anchor can be applied to the corresponding
+coordinate of an overlap without affecting the existence of a host.
+The automorphism groups of \(P\) and \(C\) have sizes \(21\) and \(7\),
+respectively. These sizes can be checked by testing all \(7!\)
+permutations against the anchor arc relations. Arc reversal also
+preserves universality, because reversal permutes the seven-vertex
+isomorphism types. The map \(i\mapsto-i\) is an isomorphism from each
+reversed anchor to the original. We therefore identify an overlap with
+its image under simultaneous negation of both coordinates as well as
+under anchor automorphisms. This operation corresponds to reversing the
+entire host and re-embedding the two named anchors, so it acts on the set
+of host completions.
+
+We select the lexicographically least sorted list of pairs in each
+orbit. Table~\ref{tab:overlap-representatives} gives all resulting
+representatives. In the table \(ij\) denotes the pair \((i,j)\).
+The earlier amalgam reduction in MF-197 uses the same anchor pair and
+records 15 orbits under anchor automorphisms at order 13
+\cite{slopdealer-mf197}. The additional reversal action gives 11.
+
+\begin{table}[htbp]
+  \centering
+  \small
+  \setlength{\tabcolsep}{4pt}
+  \begin{tabular}{r r r r l}
+    \hline
+    \(r\) & Overlaps & Relabeling & With reversal & Representatives \\
+    \hline
+    1 & 49 & 1 & 1 & \(00\) \\
+    2 & 441 & 3 & 3 & \(00,11\;\mid\;00,12\;\mid\;00,13\) \\
+    3 & 1029 & 7 & 4 & \shortstack[l]{
+      \(00,11,22\;\mid\;00,11,23\)\\
+      \(00,11,34\;\mid\;00,12,34\)} \\
+    4 & 588 & 4 & 3 & \shortstack[l]{
+      \(00,11,22,34\;\mid\;00,11,23,34\)\\
+      \(00,11,23,65\)} \\
+    \(5,6,7\) & 0 & 0 & 0 & \\
+    \hline
+  \end{tabular}
+  \caption{Compatible anchor overlaps and their orbit representatives.
+  Vertical bars and line breaks separate representatives.}
+  \label{tab:overlap-representatives}
+\end{table}
+
+For each representative we place \(P\) on the host labels \(0,\ldots,6\).
+An overlap pair \((i,j)\) puts vertex \(j\) of \(C\) at host label \(i\).
+The remaining vertices of \(C\), in increasing order of their anchor
+labels, are placed on the next \(7-r\) host labels. This fixes every arc
+in either anchor. There are \(2\binom{7}{2}-\binom{r}{2}\) distinct fixed
+arcs and \(36+\binom{r}{2}\) free arcs at this stage. Relabeling the
+remaining \(r-1\) host vertices in any way preserves all anchor arcs.
+Consequently a universal host would complete one of these templates.
+
+\paragraph{Additional normalizations.}
+In the second and third representatives in the row \(r=4\),
+the relabelings \(p(i)=b-i\) of \(P\) and \(c(j)=d-j\) of \(C\),
+respectively with \((b,d)=(3,4)\) and \((1,1)\), preserve the indicated
+overlap as a set. Subtraction is modulo seven. These pairs each induce
+a permutation of the host labels, fixing the three labels outside
+the union. Both anchor maps reverse arcs. Thus reversing the host and
+applying the indicated permutation preserves the template. The
+permutations fix both endpoints of the free host arcs \((5,7)\) and
+\((4,8)\), respectively. Each such arc changes direction under the
+combined operation, so it suffices to fix its direction from the
+smaller label to the larger label.
+
+For \(r=4\), the three vertices outside the anchor union induce either a
+transitive tournament or a directed triangle. Normalize their labeling
+in the transitive case so that all three arcs point from smaller to
+larger labels. In the directed-triangle case, if the labels are
+\(u<v<w\), choose the cyclic orientation
+\(u\to v\), \(v\to w\), \(w\to u\).
+The remaining cyclic rotations allow us to normalize the three arc bits
+from host vertex \(0\) to these vertices to one of
+\(000,100,110,111\), in increasing order of the three labels.
+Each word represents one of the four rotation classes, corresponding
+to the number of arcs from vertex \(0\) to the triangle.
+These operations fix the anchor union and hence also the prescribed
+arcs \((5,7)\) and \((4,8)\). Each case with \(r=4\) yields five
+subcases. Keeping the \(1+3+4\) cases with \(r\leq3\) gives 23
+templates in the primary enumeration.
+
+In the replay we also orient the edge joining the two outside vertices
+when \(r=3\). For \(r=2\), use the relabeled reversals with parameters
+\((1,1)\), \((1,2)\), and \((1,3)\), in representative order. Their
+corresponding free arcs are \((4,9)\), \((4,7)\), and \((4,10)\). These
+normalizations change the sets of labeled completions to enumerate
+while preserving coverage up to relabeling and reversal.

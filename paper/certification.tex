@@ -1,0 +1,50 @@
+% Define \LRATCoverageStatus before including this section to report the audited campaign.
+\providecommand{\LRATCoverageStatus}{The replay manifests record the certified subcases and the outstanding coverage obligations.}
+
+\section{Independent SAT certificates}
+\label{sec:lrat-certificate}
+
+We generate the SAT instances independently of the C++ search. The generator starts from the arc definitions of the two anchors. It enumerates compatible anchor overlaps and the resulting fixed arcs, then regenerates the seven-vertex type catalogue and the possible placements from vertex permutations and subsets. The placement data and the SAT constraints are determined by these inputs.
+
+The Lean theorem \texttt{universal\_hosts\_covered} proves that any
+thirteen-vertex universal tournament is equivalent under relabeling and
+possible reversal to a universal host extending one of the 23 concrete
+SAT templates. It proves completeness of the overlap enumeration and the
+extension of the partial anchor labeling to a permutation. Five finite
+checks of the orbit witnesses and template data use compiled evaluation.
+Their generated axioms appear separately in Lean's axiom report.
+The independent SAT templates use cyclic trace
+representatives \(000,001,011,111\).
+
+\paragraph{Necessary constraints.}
+For a fixed partial orientation \(B\), use a Boolean variable for each host arc and add unit clauses for its prescribed directions. A placement of a seven-vertex type \(Q\) is a conjunction \(T\) of signed arc literals consistent with \(B\). To require \(Q\), introduce auxiliary variables \(s_T\) and the clauses
+\[
+    \bigvee_{T} s_T,\qquad
+    \lnot s_T \lor \ell \quad (\ell\in T).
+\]
+Every completion containing \(Q\) satisfies these clauses after setting each \(s_T\) to the truth value of \(T\). Thus a universal completion extends to a model even when the formula imposes only a subset of the required types. An empty placement family gives an empty clause. Placements realized in one host agree on every common arc, so pairwise support pruning preserves every actual witness. Grouping terms by their first literal preserves the disjunction. An additional clause over host arcs is justified when it contains a literal from every compatible placement of a required type. A certificate of unsatisfiability for the resulting necessary conditions excludes the universal completions of \(B\).
+
+\paragraph{Coverage.}
+A required type can supply a covering family of subcases. Each subcase fixes the literals of one of its compatible placements. Every universal completion realizes at least one such placement. For symmetry reductions, the checker verifies that each compatible placement leads to a listed subcase by a relabeling, possibly with arc reversal, that preserves the parent template. These transformations preserve universality. For each listed guard, the union of the certified regions must contain every assignment to its free arcs. A region specifies orientations for a subset of those arcs. Regions can overlap and use different split variables. Each can use its own subset of required types in its SAT formula.
+
+\paragraph{Certificate validation.}
+CaDiCaL produces binary LRAT certificates
+\cite{cruz-filipe-et-al-2017,pollitt-fleury-biere-2023}. We replay them with
+the standard LRAT checker of Lean~4.36.0 \cite{de-moura-ullrich-2021}.
+If the input already contains an empty clause, a one-step LRAT proof
+derives the empty clause using that clause as its propagation hint.
+The file-interface theorem \texttt{checkBytes\_\allowbreak sound}
+states that acceptance implies unsatisfiability of the parsed DIMACS formula.
+The replay runs the checker as a compiled Lean executable and relies on the
+Lean compiler and runtime. The proof-producing solver and the C++ search
+are outside the soundness argument.
+
+The auxiliary-variable construction, preservation of witnesses under support pruning, and the guard and binary coverage implications are proved in Lean. The guard verifier checked the 19,218 initial guards for all 23 SAT templates against the mandatory placement families. The split checker certifies coverage for lists of signed subcubes. An independent implementation rebuilds the DIMACS clauses and checks their hashes against the certificate manifests. This audit supplies the link between the concrete DIMACS files and their combinatorial constraints for the main replay.
+
+For flat, unpruned formulas, a further Lean checker can verify this link
+for an individual DIMACS and LRAT pair. It recovers the selector terms,
+enumerates the placement families, and checks each parsed clause. Its
+soundness theorem states that acceptance excludes every universal host
+extending the supplied partial orientation. We tested it on four
+archived inputs with anchor overlaps of sizes two through four. The
+largest formula had 159,049 clauses. \LRATCoverageStatus

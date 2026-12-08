@@ -1,0 +1,9 @@
+# Submission preparation
+
+Primary subject category candidate is math.CO. cs.DM is a possible cross-list.
+
+The manuscript records the completed independent SAT and LRAT audit. Its table of selected archive counts is generated from the verified cover. The author line is a placeholder. The submitting author supplies the author list, metadata, acknowledgments and license selection. The manuscript discloses the use of OpenAI Codex. Named authors are responsible for verifying its contents.
+
+The TeX source archive contains the main file, its section inputs and table, and the bibliography needed for a clean compile. The repository identifies the program sources, independently checked upper witness, verification summaries and SHA-256 manifest. The full LRAT parts are packaged separately from the manuscript sources.
+
+[arXiv submission guidelines](https://info.arxiv.org/help/submit/index.html) · [TeX preparation](https://info.arxiv.org/help/submit_tex.html) · [Metadata](https://info.arxiv.org/help/prep.html) · [Endorsement](https://info.arxiv.org/help/endorsement.html) · [AI assistance policy](https://info.arxiv.org/help/moderation/index.html#policy-for-authors-use-of-generative-ai-language-tools)

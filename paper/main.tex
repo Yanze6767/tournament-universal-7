@@ -1,0 +1,96 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.15in]{geometry}
+\usepackage{amsmath,amssymb,booktabs}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\newcommand{\LRATCoverageStatus}{%
+All 23 normalized templates passed independent replay. The audit
+rebuilt DIMACS and checked LRAT for 37,956 pairs covering all 19,218
+initial guards. The selected archive retains a complete cover of each
+guard. Lean checked the signed regions for all 19,140 guards of the
+generic partition. The 78 guards of the overlap-one dossier have one
+unsplit certificate each. Table~\ref{tab:lrat-totals} gives the archive
+counts by anchor overlap.}
+
+\title{The minimum order of a \(7\)-universal tournament is \(14\)}
+\author{Author information pending confirmation}
+\date{8 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+A tournament is \(k\)-universal when it contains an induced copy of every
+tournament on \(k\) vertices. We determine the minimum order for \(k=7\).
+The lower bound is computational. Every hypothetical thirteen-vertex
+\(7\)-universal tournament is equivalent to a completion of one of
+eleven anchor templates. Refining the
+largest templates gives twenty-three cases. A necessary-pattern sieve and
+an exact induced-subtournament count exclude all of them. An independent
+SAT computation yields LRAT certificates for the exclusion, with
+independent reconstruction of the formulas and certificate replay using
+Lean. Together with Verma's fourteen-vertex construction this gives
+\(t(7)=14\).
+\end{abstract}
+
+\section{Introduction}
+
+A tournament is an orientation of a complete graph. An embedding is an
+injection of vertices preserving all arcs, so its image induces a copy
+of the pattern. Write \(t(k)\) for the least order of a tournament that
+contains every \(k\)-vertex tournament as an induced subtournament.
+
+Zhang and Szeider~\cite[Section~7.4.2]{zhang-szeider-2023} determined
+\(t(k)\) for \(k\leq 6\) and showed \(13\leq t(7)\leq 15\).
+Verma~\cite[Table~1]{verma-2026} later exhibited a fourteen-vertex
+construction, so that \(13\leq t(7)\leq 14\). The order-thirteen case was
+also the subject of the SAT experiments reported in~\cite{slopdealer-ml090}.
+
+\begin{theorem}
+The minimum order of a \(7\)-universal tournament is \(14\).
+\end{theorem}
+
+The upper bound follows from Verma's construction. To prove the lower
+bound it suffices to exclude order thirteen. If a universal host existed
+on fewer than thirteen vertices, adjoining vertices with arbitrary arc
+directions would preserve the induced copies already present. The
+reduction in Section~\ref{sec:cases} supplies the cases used by both
+the exhaustive enumeration in Section~\ref{sec:enumeration} and the
+independent SAT certificate proof in Section~\ref{sec:lrat-certificate}.
+
+\input{case-reduction}
+\input{enumeration}
+\input{certification}
+\input{verification-totals}
+
+\section{Reproduction and verification scope}
+
+The implementation, input witness, run ledgers and catalogue generation
+instructions are available in the \href{https://github.com/Yanze6767/tournament-universal-7}{public artifact repository}.
+The complete native runs use
+\href{https://github.com/Yanze6767/tournament-universal-7/commit/50124b746cfc782e4f04ff11c40f21cad29419ae}{commit \texttt{50124b746cfc}}.
+The catalogue audit enumerates all \(2^{21}\) labelled orientations and
+recovers the 456 isomorphism classes. The provided Python verifier
+checks Verma's matrix on all 3,432 seven-vertex subsets.
+
+The published artifact contains Lean definitions for tournaments and
+induced embeddings, an upper-bound certificate for Verma's witness, and
+proofs of several reductions. The independent SAT generators, Lean
+checkers, replay instructions, and audit summaries are in the
+\href{https://github.com/Yanze6767/tournament-universal-7/tree/main/independent-lrat}{independent verification directory}.
+The archived proof parts are identified by SHA-256. Inputs for both
+computations can be regenerated from the repository.
+
+\section*{Disclosure of AI assistance}
+
+OpenAI Codex was used in developing the computational approach, writing
+and auditing code, and drafting this manuscript. The mathematical
+reductions, executable artifacts, and resulting verification scopes are
+specified above.
+
+\bibliographystyle{plain}
+\bibliography{references}
+\end{document}

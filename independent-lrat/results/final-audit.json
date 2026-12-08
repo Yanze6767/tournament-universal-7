@@ -1,0 +1,340 @@
+{
+  "mode": "structural validation of persisted logs and recipes; no new proof replay",
+  "inventory_sha256": "5bc0a658b1b94e9e3ceb7150af1b1373ed6b761172bffa568e9da1f7072cc2d3",
+  "expected_guards_total": 19218,
+  "validated_case_audits": 23,
+  "expected_case_audits": 23,
+  "finalization_gate_passed": true,
+  "cases": {
+    "p1-01": {
+      "expected_guards": 78,
+      "solver_covered_guards": 78,
+      "status": "audit_log_validated",
+      "lean_checks_logged": 78,
+      "audited_guards": 78
+    },
+    "p2-01": {
+      "expected_guards": 900,
+      "solver_covered_guards": 900,
+      "solver_receipt_statuses": {
+        "verified_unsat": 2063,
+        "sat": 2,
+        "timeout": 118,
+        "campaign_limit": 238,
+        "checker_timeout": 1,
+        "checker_2": 33
+      },
+      "status": "audit_log_validated",
+      "lean_checks_logged": 2063,
+      "audited_guards": 900,
+      "rows_with_exact_recipe_ids": 0,
+      "ambiguous_legacy_rows": 0
+    },
+    "p2-02": {
+      "expected_guards": 883,
+      "solver_covered_guards": 883,
+      "solver_receipt_statuses": {
+        "verified_unsat": 1017,
+        "timeout": 22,
+        "sat": 2
+      },
+      "status": "audit_log_validated",
+      "lean_checks_logged": 1009,
+      "audited_guards": 883,
+      "rows_with_exact_recipe_ids": 0,
+      "ambiguous_legacy_rows": 0
+    },
+    "p2-03": {
+      "expected_guards": 711,
+      "solver_covered_guards": 711,
+      "solver_receipt_statuses": {
+        "verified_unsat": 794,
+        "timeout": 8,
+        "campaign_limit": 670
+      },
+      "status": "audit_log_validated",
+      "lean_checks_logged": 794,
+      "audited_guards": 711,
+      "rows_with_exact_recipe_ids": 794,
+      "ambiguous_legacy_rows": 0
+    },
+    "p3-01-t": {
+      "expected_guards": 971,
+      "solver_covered_guards": 971,
+      "solver_receipt_statuses": {
+        "verified_unsat": 1818,
+        "timeout": 101,
+        "sat": 2,
+        "checker_timeout": 3,
+        "campaign_limit": 650
+      },
+      "status": "audit_log_validated",
+      "lean_checks_logged": 1818,
+      "audited_guards": 971,
+      "rows_with_exact_recipe_ids": 1818,
+      "ambiguous_legacy_rows": 0
+    },
+    "p3-02-t": {
+      "expected_guards": 1617,
+      "solver_covered_guards": 1617,
+      "solver_receipt_statuses": {
+        "verified_unsat": 3300,
+        "sat": 11,
+        "timeout": 217,
+        "campaign_limit": 1653
+      },
+      "status": "audit_log_validated",
+      "lean_checks_logged": 3300,
+      "audited_guards": 1617,
+      "rows_with_exact_recipe_ids": 3300,
+      "ambiguous_legacy_rows": 0
+    },
+    "p3-03-t": {
+      "expected_guards": 1513,
+      "solver_covered_guards": 1513,
+      "solver_receipt_statuses": {
+        "verified_unsat": 2571,
+        "sat": 13,
+        "timeout": 90,
+        "campaign_limit": 11
+      },
+      "status": "audit_log_validated",
+      "lean_checks_logged": 2563,
+      "audited_guards": 1513,
+      "rows_with_exact_recipe_ids": 2563,
+      "ambiguous_legacy_rows": 0
+    },
+    "p3-04-t": {
+      "expected_guards": 1507,
+      "solver_covered_guards": 1507,
+      "solver_receipt_statuses": {
+        "verified_unsat": 2341,
+        "timeout": 53,
+        "sat": 4,
+        "checker_timeout": 2,
+        "campaign_limit": 1052
+      },
+      "status": "audit_log_validated",
+      "lean_checks_logged": 2341,
+      "audited_guards": 1507,
+      "rows_with_exact_recipe_ids": 2341,
+      "ambiguous_legacy_rows": 0
+    },
+    "p4-01-t": {
+      "expected_guards": 1756,
+      "solver_covered_guards": 1756,
+      "solver_receipt_statuses": {
+        "verified_unsat": 6704,
+        "sat": 21,
+        "timeout": 635,
+        "campaign_limit": 71,
+        "checker_timeout": 1
+      },
+      "status": "audit_log_validated",
+      "lean_checks_logged": 6700,
+      "audited_guards": 1756,
+      "rows_with_exact_recipe_ids": 6700,
+      "ambiguous_legacy_rows": 0
+    },
+    "p4-01-c000": {
+      "expected_guards": 446,
+      "solver_covered_guards": 446,
+      "solver_receipt_statuses": {
+        "verified_unsat": 638,
+        "timeout": 27
+      },
+      "status": "audit_log_validated",
+      "lean_checks_logged": 638,
+      "audited_guards": 446,
+      "rows_with_exact_recipe_ids": 638,
+      "ambiguous_legacy_rows": 0
+    },
+    "p4-01-c001": {
+      "expected_guards": 1005,
+      "solver_covered_guards": 1005,
+      "solver_receipt_statuses": {
+        "verified_unsat": 1166,
+        "sat": 2,
+        "timeout": 13
+      },
+      "status": "audit_log_validated",
+      "lean_checks_logged": 1166,
+      "audited_guards": 1005,
+      "rows_with_exact_recipe_ids": 1166,
+      "ambiguous_legacy_rows": 0
+    },
+    "p4-01-c011": {
+      "expected_guards": 986,
+      "solver_covered_guards": 986,
+      "solver_receipt_statuses": {
+        "verified_unsat": 1154,
+        "sat": 5,
+        "timeout": 22
+      },
+      "status": "audit_log_validated",
+      "lean_checks_logged": 1154,
+      "audited_guards": 986,
+      "rows_with_exact_recipe_ids": 1154,
+      "ambiguous_legacy_rows": 0
+    },
+    "p4-01-c111": {
+      "expected_guards": 431,
+      "solver_covered_guards": 431,
+      "solver_receipt_statuses": {
+        "verified_unsat": 650,
+        "timeout": 39
+      },
+      "status": "audit_log_validated",
+      "lean_checks_logged": 650,
+      "audited_guards": 431,
+      "rows_with_exact_recipe_ids": 650,
+      "ambiguous_legacy_rows": 0
+    },
+    "p4-02-t": {
+      "expected_guards": 1359,
+      "solver_covered_guards": 1359,
+      "solver_receipt_statuses": {
+        "verified_unsat": 3823,
+        "timeout": 462,
+        "sat": 7,
+        "campaign_limit": 1776
+      },
+      "status": "audit_log_validated",
+      "lean_checks_logged": 3823,
+      "audited_guards": 1359,
+      "rows_with_exact_recipe_ids": 3823,
+      "ambiguous_legacy_rows": 0
+    },
+    "p4-02-c000": {
+      "expected_guards": 318,
+      "solver_covered_guards": 318,
+      "solver_receipt_statuses": {
+        "campaign_limit": 318,
+        "verified_unsat": 434,
+        "timeout": 26,
+        "sat": 1
+      },
+      "status": "audit_log_validated",
+      "lean_checks_logged": 434,
+      "audited_guards": 318,
+      "rows_with_exact_recipe_ids": 434,
+      "ambiguous_legacy_rows": 0
+    },
+    "p4-02-c001": {
+      "expected_guards": 684,
+      "solver_covered_guards": 684,
+      "solver_receipt_statuses": {
+        "verified_unsat": 738,
+        "sat": 4,
+        "timeout": 2
+      },
+      "status": "audit_log_validated",
+      "lean_checks_logged": 738,
+      "audited_guards": 684,
+      "rows_with_exact_recipe_ids": 738,
+      "ambiguous_legacy_rows": 0
+    },
+    "p4-02-c011": {
+      "expected_guards": 649,
+      "solver_covered_guards": 649,
+      "solver_receipt_statuses": {
+        "verified_unsat": 702,
+        "sat": 3,
+        "timeout": 1
+      },
+      "status": "audit_log_validated",
+      "lean_checks_logged": 702,
+      "audited_guards": 649,
+      "rows_with_exact_recipe_ids": 702,
+      "ambiguous_legacy_rows": 0
+    },
+    "p4-02-c111": {
+      "expected_guards": 306,
+      "solver_covered_guards": 306,
+      "solver_receipt_statuses": {
+        "verified_unsat": 592,
+        "timeout": 57,
+        "campaign_limit": 143
+      },
+      "status": "audit_log_validated",
+      "lean_checks_logged": 592,
+      "audited_guards": 306,
+      "rows_with_exact_recipe_ids": 592,
+      "ambiguous_legacy_rows": 0
+    },
+    "p4-03-t": {
+      "expected_guards": 1272,
+      "solver_covered_guards": 1272,
+      "solver_receipt_statuses": {
+        "timeout": 439,
+        "verified_unsat": 3719,
+        "checker_timeout": 2,
+        "size_limit": 3,
+        "sat": 11,
+        "campaign_limit": 487
+      },
+      "status": "audit_log_validated",
+      "lean_checks_logged": 3716,
+      "audited_guards": 1272,
+      "rows_with_exact_recipe_ids": 3716,
+      "ambiguous_legacy_rows": 0
+    },
+    "p4-03-c000": {
+      "expected_guards": 295,
+      "solver_covered_guards": 295,
+      "solver_receipt_statuses": {
+        "verified_unsat": 1207,
+        "timeout": 91,
+        "campaign_limit": 313
+      },
+      "status": "audit_log_validated",
+      "lean_checks_logged": 1207,
+      "audited_guards": 295,
+      "rows_with_exact_recipe_ids": 0,
+      "ambiguous_legacy_rows": 0
+    },
+    "p4-03-c001": {
+      "expected_guards": 623,
+      "solver_covered_guards": 623,
+      "solver_receipt_statuses": {
+        "verified_unsat": 653,
+        "timeout": 1,
+        "sat": 1
+      },
+      "status": "audit_log_validated",
+      "lean_checks_logged": 653,
+      "audited_guards": 623,
+      "rows_with_exact_recipe_ids": 653,
+      "ambiguous_legacy_rows": 0
+    },
+    "p4-03-c011": {
+      "expected_guards": 612,
+      "solver_covered_guards": 612,
+      "solver_receipt_statuses": {
+        "verified_unsat": 662,
+        "sat": 5,
+        "timeout": 1
+      },
+      "status": "audit_log_validated",
+      "lean_checks_logged": 662,
+      "audited_guards": 612,
+      "rows_with_exact_recipe_ids": 662,
+      "ambiguous_legacy_rows": 0
+    },
+    "p4-03-c111": {
+      "expected_guards": 296,
+      "solver_covered_guards": 296,
+      "solver_receipt_statuses": {
+        "verified_unsat": 1155,
+        "timeout": 85,
+        "checker_timeout": 1,
+        "campaign_limit": 763
+      },
+      "status": "audit_log_validated",
+      "lean_checks_logged": 1155,
+      "audited_guards": 296,
+      "rows_with_exact_recipe_ids": 0,
+      "ambiguous_legacy_rows": 0
+    }
+  }
+}

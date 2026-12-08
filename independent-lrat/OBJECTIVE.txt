@@ -1,0 +1,22 @@
+Independently certify the order-13 exclusion for 7-universal tournaments.
+
+Acceptance criteria
+
+1. Derive every anchor case and any subsequent cover independently from the
+   tournament definition, with a check of each relabeling and every branch.
+2. Construct DIMACS using actual seven-vertex patterns and ensure a universal
+   completion would satisfy it. Independently regenerate the placements and
+   submitted clauses from injective maps.
+3. Produce UNSAT LRAT certificates and check each one with Lean's verified
+   checker. Keep an auditable record of the proof and formula hashes.
+4. Require a complete checked cover of all 23 normalized cases. Report every
+   SAT, interrupted, unmatched, or unverified branch.
+5. Record measured solving, verification, and storage costs. Keep completed
+   work restartable within user-approved computation limits.
+6. Integrate the completed result into a scholarly LaTeX manuscript. Include
+   the exact theorem, prior work, the mathematical reductions, and reproducible
+   verification instructions. Prepare an arXiv-ready source package with an
+   explicit record of author decisions and AI assistance.
+
+This campaign does not use the original C++ coverage catalogue, pruning,
+survivors, or execution ledgers as inputs.

@@ -1,0 +1,51 @@
+\begin{thebibliography}{1}
+
+\bibitem{cruz-filipe-et-al-2017}
+Lu{\'i}s Cruz-Filipe, Marijn J.~H. Heule, Warren~A. {Hunt, Jr.}, Matt Kaufmann,
+  and Peter Schneider-Kamp.
+\newblock Efficient certified {RAT} verification.
+\newblock In {\em Automated Deduction -- CADE 26}, volume 10395 of {\em LNCS},
+  pages 220--236, 2017.
+\newblock \url{https://doi.org/10.1007/978-3-319-63046-5_14}.
+
+\bibitem{de-moura-ullrich-2021}
+Leonardo de~Moura and Sebastian Ullrich.
+\newblock The {Lean} 4 theorem prover and programming language.
+\newblock In {\em Automated Deduction -- CADE 28}, volume 12699 of {\em LNCS},
+  pages 625--635, 2021.
+\newblock \url{https://doi.org/10.1007/978-3-030-79876-5_37}.
+
+\bibitem{pollitt-fleury-biere-2023}
+Florian Pollitt, Mathias Fleury, and Armin Biere.
+\newblock Faster {LRAT} checking than solving with {CaDiCaL}.
+\newblock In {\em 26th International Conference on Theory and Applications of
+  Satisfiability Testing}, volume 271 of {\em LIPIcs}, pages 21:1--21:12, 2023.
+\newblock \url{https://doi.org/10.4230/LIPIcs.SAT.2023.21}.
+
+\bibitem{slopdealer-mf197}
+{Slop Dealer Research}.
+\newblock Machine-checked lower bound {$t(7)>12$} via fourteen amalgam cubes,
+  2026.
+\newblock Technical report MF-197, September 6, 2026.
+  \url{https://slopdealer.com/research/papers/mf-197/}.
+
+\bibitem{slopdealer-ml090}
+{Slop Dealer Research}.
+\newblock Search wall for the smallest 7-universal tournament at order 13,
+  2026.
+\newblock Technical report ML-090, September 6, 2026.
+  \url{https://slopdealer.com/research/papers/ml-090/}.
+
+\bibitem{verma-2026}
+Harshit Verma.
+\newblock A new upper bound for 7-universal tournaments, 2026.
+\newblock arXiv:2610.06891v2. \url{https://arxiv.org/abs/2610.06891v2}.
+
+\bibitem{zhang-szeider-2023}
+Tianwei Zhang and Stefan Szeider.
+\newblock Searching for smallest universal graphs and tournaments with {SAT}.
+\newblock In {\em 29th International Conference on Principles and Practice of
+  Constraint Programming}, volume 280 of {\em LIPIcs}, pages 39:1--39:20, 2023.
+\newblock \url{https://doi.org/10.4230/LIPIcs.CP.2023.39}.
+
+\end{thebibliography}

@@ -1,0 +1,127 @@
+{
+  "cases": {
+    "p1-01": {
+      "certificates": 78,
+      "zip_bytes": 81011177,
+      "zip_parts": 1
+    },
+    "p2-01": {
+      "certificates": 2063,
+      "zip_bytes": 1018399226,
+      "zip_parts": 1
+    },
+    "p2-02": {
+      "certificates": 1004,
+      "zip_bytes": 992636499,
+      "zip_parts": 1
+    },
+    "p2-03": {
+      "certificates": 794,
+      "zip_bytes": 943904115,
+      "zip_parts": 1
+    },
+    "p3-01-t": {
+      "certificates": 1818,
+      "zip_bytes": 5320672903,
+      "zip_parts": 5
+    },
+    "p3-02-t": {
+      "certificates": 3299,
+      "zip_bytes": 9426223693,
+      "zip_parts": 9
+    },
+    "p3-03-t": {
+      "certificates": 2563,
+      "zip_bytes": 6144320515,
+      "zip_parts": 6
+    },
+    "p3-04-t": {
+      "certificates": 2341,
+      "zip_bytes": 5679232321,
+      "zip_parts": 6
+    },
+    "p4-01-c000": {
+      "certificates": 638,
+      "zip_bytes": 1487259088,
+      "zip_parts": 2
+    },
+    "p4-01-c001": {
+      "certificates": 1166,
+      "zip_bytes": 1574346213,
+      "zip_parts": 2
+    },
+    "p4-01-c011": {
+      "certificates": 1154,
+      "zip_bytes": 1419550226,
+      "zip_parts": 2
+    },
+    "p4-01-c111": {
+      "certificates": 650,
+      "zip_bytes": 1677725891,
+      "zip_parts": 2
+    },
+    "p4-01-t": {
+      "certificates": 6700,
+      "zip_bytes": 21232289432,
+      "zip_parts": 20
+    },
+    "p4-02-c000": {
+      "certificates": 434,
+      "zip_bytes": 703405524,
+      "zip_parts": 1
+    },
+    "p4-02-c001": {
+      "certificates": 738,
+      "zip_bytes": 808236070,
+      "zip_parts": 1
+    },
+    "p4-02-c011": {
+      "certificates": 702,
+      "zip_bytes": 700193110,
+      "zip_parts": 1
+    },
+    "p4-02-c111": {
+      "certificates": 592,
+      "zip_bytes": 770432905,
+      "zip_parts": 1
+    },
+    "p4-02-t": {
+      "certificates": 3823,
+      "zip_bytes": 11620719900,
+      "zip_parts": 11
+    },
+    "p4-03-c000": {
+      "certificates": 1207,
+      "zip_bytes": 578971882,
+      "zip_parts": 1
+    },
+    "p4-03-c001": {
+      "certificates": 653,
+      "zip_bytes": 874020680,
+      "zip_parts": 1
+    },
+    "p4-03-c011": {
+      "certificates": 662,
+      "zip_bytes": 805228782,
+      "zip_parts": 1
+    },
+    "p4-03-c111": {
+      "certificates": 1155,
+      "zip_bytes": 802788002,
+      "zip_parts": 1
+    },
+    "p4-03-t": {
+      "certificates": 3710,
+      "zip_bytes": 11436664122,
+      "zip_parts": 11
+    }
+  },
+  "schema": 1,
+  "totals": {
+    "certificates": 37944,
+    "independently_replayed_pairs": 37956,
+    "initial_guards": 19218,
+    "zip_bytes": 86098232276,
+    "zip_parts": 88
+  }
+}

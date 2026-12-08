@@ -1,0 +1,132 @@
+\section{Exact exclusion by enumeration}
+\label{sec:enumeration}
+
+For a labeled tournament on \(k\) vertices, encode the arc \(i\to j\)
+for \(i<j\) as a \(1\) in the bit position of \((i,j)\) in
+lexicographic order. Encode \(j\to i\) as \(0\). At \(k=7\)
+let \(\tau\) be the table mapping each of the \(2^{21}\) words to its
+isomorphism type. The catalogue is generated in Python by starting
+with the one-vertex tournament and appending one vertex with every
+possible pattern of incident arcs to each representative. Every
+tournament at the next order has such a presentation by deleting a
+vertex and relabeling the smaller tournament to its representative.
+To remove duplicates, order vertices by outdegree and minimize the
+code over permutations within each equal-outdegree block. Isomorphisms
+preserve outdegrees, so the minimized code is a complete invariant.
+Expanding the resulting 456 representatives by all vertex permutations
+gives \(\tau\). The audit checks that their permutation orbits are
+disjoint and cover every labeled word. The number of types agrees
+with the catalogue of Zhang and Szeider~\cite[Table~1]{zhang-szeider-2023}.
+
+\paragraph{Placement enumeration.}
+Fix one template \(B\) from Section~\ref{sec:cases} and index its free
+arcs by \(0,\ldots,f-1\), in the same order as their pairs.
+For a seven-subset \(S\), the template specifies some of the 21 local
+bits. There is a map \(\pi_S\) from a free host word
+\(x\in\{0,1\}^{f}\) to the induced 21-bit word, given by taking the
+relevant free host bits and inserting the fixed bits.
+Generate a family \(\mathcal D_j\) of placements for a type \(j\) by
+enumerating every seven-subset \(S\) and every local word consistent
+with the fixed bits on \(S\). For each local word of type \(j\),
+include the partial assignment to the free host arcs that produces it
+on \(S\). Equal partial assignments can be deduplicated. The resulting
+criterion is
+\[
+  \text{\(x\) realizes type \(j\)}
+  \quad\Longleftrightarrow\quad
+  x\text{ extends an assignment from }\mathcal D_j.
+\]
+Indeed the word on any subset witnessing type \(j\) gives an assignment
+in \(\mathcal D_j\), and extending such an assignment realizes the
+required type on its witness subset.
+
+Use a list \(J\) of selected types, ordered by increasing expected
+number of occurrences in a uniformly random completion of \(B\).
+Here a compatible local word fixing \(s\) free host bits contributes
+\(2^{-s}\) to that expected number. This choice of order and list size
+affects the efficiency of enumeration. A universal completion is
+required to satisfy the placement criterion for every \(j\in J\).
+
+\paragraph{Bitset filtering and the final test.}
+Choose a width \(b\) for the low-order free bits. Partition all
+completions into shards by fixing the high-order bits \(h\).
+Within a shard, discard a placement if it disagrees with \(h\).
+For each \(j\in J\), let \(A_{j,h}\) be the union of the sets of low
+words extending the remaining placements of \(j\).
+The criterion above shows that the low words to inspect are precisely
+\[
+  \bigcap_{j\in J} A_{j,h}.
+\]
+In particular, every universal completion lies in this intersection
+in its unique shard.
+
+The implementation represents sets of low words by bitsets and uses
+bitwise union and intersection. A placement with low-word mask \(M\)
+and low-word value \(v\) is satisfied by a low word \(y\) exactly when
+the bits of \(y\) selected by \(M\) agree with those of \(v\).
+The dense implementation stores 64 assignments per machine word.
+The six low-order bits select a position in that word and the remaining
+bits select the word index. It precomputes the 64-position mask
+for each prescribed pattern on the six bits. Assignments to the
+unrestricted word-index bits are enumerated and the mask is
+accumulated by bitwise union. Bitwise intersection then updates the
+candidate set. The implementation can also list the surviving
+assignments explicitly and keep one exactly when it matches some
+placement of the next prescribed type. These two representations
+compute the same intersections.
+
+For every surviving word \(x\), compute
+\(\{\tau(\pi_S(x)): S\subseteq V(B),\ |S|=7\}\) by checking all
+\(\binom{13}{7}=1716\) projections. A universal completion would
+give a set of size 456. We check every shard in each case, with logs
+recording the case, the shard interval, and the computed maximum.
+The audit verifies that the completed shard intervals cover each
+template without gaps or overlaps. It also checks the recorded
+maximizers against the template and catalogue.
+
+\begin{table}[htbp]
+  \centering
+  \small
+  \begin{tabular}{r r r r r}
+    \hline
+    \(r\) & \shortstack{Overlap\\representatives} & Templates &
+      \shortstack{Survivors\\checked} & \shortstack{Largest\\type count} \\
+    \hline
+    1 & 1 & 1 & \(77{,}487\) & 439 \\
+    2 & 3 & 3 & \(8{,}785{,}424\) & 446 \\
+    3 & 4 & 4 & \(13{,}487{,}783\) & 448 \\
+    4 & 3 & 15 & \(13{,}336{,}757\) & 449 \\
+    \hline
+    Total & 11 & 23 & \(35{,}687{,}451\) & 449 \\
+    \hline
+  \end{tabular}
+  \caption{Primary search. The last column counts the largest number of
+  seven-vertex isomorphism types among completions passing the
+  necessary-type filter. The fourth column counts checks of labeled
+  completions. The counts can include isomorphic tournaments.}
+  \label{tab:enumeration}
+\end{table}
+
+Table~\ref{tab:enumeration} shows that no survivor is universal.
+The maximum there is for the filtered completions. For example,
+deleting vertex \(13\) in the zero-based labeling of Verma's witness
+leaves a tournament with 450 types \cite[Table~1]{verma-2026}.
+Such examples do not affect the exclusion, which follows because
+the filters preserve every hypothetical universal completion.
+Adding vertices with arbitrary orientations preserves induced
+subtournaments. The exclusion at 13 therefore rules out every
+smaller order as well. Together with Verma's 14-vertex construction
+it gives \(t(7)=14\).
+
+\paragraph{Reproducibility and audit scope.}
+A second complete run used a shard width of 24 bits, 20 filter
+types per template, and the additional normalizations described
+in Section~\ref{sec:cases}. It checked \(11{,}894{,}948\) surviving
+completions and again found no universal tournament. Both runs use
+the same C++ enumeration core. A separate differential audit used
+3,840 assignments on small faces of the 15 templates with \(r=4\)
+and compared the surviving assignments from dense filtering, sparse
+filtering, and direct literal evaluation. The three methods agreed on
+all 649 survivors in those tests. The differential audit covers
+those test faces, and the scope of independent SAT certification is
+reported separately in Section~\ref{sec:lrat-certificate}.

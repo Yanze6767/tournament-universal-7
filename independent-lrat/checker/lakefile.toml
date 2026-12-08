@@ -1,0 +1,37 @@
+name = "tournamentLratChecker"
+version = "0.1.0"
+defaultTargets = ["check-lrat"]
+
+[[lean_exe]]
+name = "check-lrat"
+root = "Main"
+
+[[lean_lib]]
+name = "Encoding"
+
+[[lean_lib]]
+name = "OverlapAudit"
+
+[[lean_lib]]
+name = "PlacementAudit"
+
+[[lean_lib]]
+name = "PlacementSample"
+
+[[lean_lib]]
+name = "FlatReceipt"
+
+[[lean_lib]]
+name = "FlatSample"
+
+[[lean_lib]]
+name = "FastPlacement"
+
+[[lean_lib]]
+name = "GuardCover"
+
+[[lean_lib]]
+name = "R1GuardCover"
+
+[[lean_lib]]
+name = "SplitCover"
