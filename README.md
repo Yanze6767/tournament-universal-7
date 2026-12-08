@@ -10,7 +10,7 @@ The minimum is **14**. The package supplies a reproducible exhaustive exclusion 
 
 The independent SAT implementation derives the order-13 cases from the two anchors, generates the necessary placement constraints, and certifies unsatisfiability with LRAT. A separate implementation reconstructs the input formulas for replay with Lean. The Lean development also checks the theorem reducing a hypothetical universal host to the 23 cases, the mandatory placement covers, and the Boolean split covers.
 
-[Independent verification and replay](independent-lrat/README.md) · [Verification records](independent-lrat/results/) · [Manuscript and LaTeX sources](paper/)
+[Independent verification and replay](independent-lrat/README.md) · [Verification records](independent-lrat/results/) · [LRAT certificate release](https://github.com/Yanze6767/tournament-universal-7/releases/tag/lrat-certificates-v1) · [Manuscript and LaTeX sources](paper/)
 
 ## Verify the witness and rebuild the catalogue
 

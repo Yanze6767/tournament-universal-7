@@ -1,5 +1,47 @@
 # LRAT evidence archives
 
+## Replay the published certificates
+
+The [certificate release](https://github.com/Yanze6767/tournament-universal-7/releases/tag/lrat-certificates-v1) provides the ZIP parts, the [asset index](https://github.com/Yanze6767/tournament-universal-7/releases/download/lrat-certificates-v1/proof-assets.json), and the [replay metadata bundle](https://github.com/Yanze6767/tournament-universal-7/releases/download/lrat-certificates-v1/replay-metadata.zip). Extract the metadata bundle into `release-metadata/`. It contains `selected-sat-cover.json`, `selected-splits.json`, and the audit logs. Verify the metadata against [its recorded SHA-256 values](results/archive-metadata-SHA256SUMS) and the downloaded ZIPs against [the archive checksums](results/proof-archives-SHA256SUMS).
+
+Build the [Lean checker](checker/README.md). Extract the generic `proofs-*.zip` files into a common `proof-root/`, keeping their internal paths. From `independent-lrat`, replay the selected cover for the 22 generic cases with the following command. On Windows use `check-lrat.exe`.
+
+~~~sh
+python -B select_archive.py replay release-metadata/selected-sat-cover.json \
+  --root proof-root --checker checker/.lake/build/bin/check-lrat --workers 4
+~~~
+
+To replay a single generic case, run the following Python snippet from the same directory. It lists the ZIPs to download and writes a case manifest that retains its complete selected cover. Change `case_name` to select a different case.
+
+~~~python
+from pathlib import Path
+import json
+
+case_name = "p2-02"
+metadata = Path("release-metadata")
+index = json.loads((metadata / "proof-assets.json").read_bytes())
+manifest = json.loads((metadata / "selected-sat-cover.json").read_bytes())
+record, = [row for row in manifest["cases"] if row["case"] == case_name]
+manifest["requested_cases"] = [case_name]
+manifest["cases"] = [record]
+manifest["audit_sources"] = {case_name: manifest["audit_sources"][case_name]}
+Path(f"selected-{case_name}.json").write_text(json.dumps(manifest), encoding="utf-8")
+for part in index["assets"]:
+    if part["case"] == case_name:
+        print(part["file"])
+~~~
+
+Extract the listed ZIPs into `proof-root/`. Use the case manifest in the replay command. Add `--limit 1` for a one-certificate smoke check and omit it for the whole case. Each replay independently rebuilds the DIMACS, verifies the archived LRAT, and runs the Lean checker. The metadata bundle also supplies the signed splits for the separate [Lean split-cover check](checker/README.md#verify-split-coverage).
+
+Extract the [overlap-one dossier](https://github.com/Yanze6767/tournament-universal-7/releases/download/lrat-certificates-v1/overlap-one-r1.zip) into a separate `r1-root/`. Replay its 78 certificates from `independent-lrat` as follows.
+
+~~~sh
+python -B portfolio/audit_r1.py r1-root/portfolio/whole.json r1-root/portfolio/r1-campaign \
+  --checker checker/.lake/build/bin/check-lrat
+~~~
+
+## Inventory a local campaign
+
 To inventory the accepted artifacts, run the following from this directory.
 
 ~~~sh
@@ -9,7 +51,9 @@ python -B proof_archive.py p2-02-cert p2-02-retry p2-02-tail --verify-first 2
 
 The inventory includes successful entries from completed ledger rows. It checks the physical byte size of each cited archive. The optional sample check also reads the payload in bounded chunks and verifies the exact uncompressed length and SHA-256. The file count can include repeated proofs and refined leaves. The reported times are summed successful per-worker observations. Use the independent case-cover audit to establish mathematical coverage.
 
-## Select and replay a cover
+## Select and replay a local cover
+
+The original campaign ledgers are required to compute a new selection.
 
 ~~~sh
 python -B select_archive.py select p2-02-release.json p2-02-cert p2-02-retry p2-02-tail \
@@ -34,7 +78,7 @@ Both commands report the expected and receipt-covered guards per case. A complet
 
 The finalization command independently regenerates the agreed inventory of 19,218 guards across 23 cases and exits unsuccessfully until every case has a structurally valid independent audit. It reads `p1-01-independent-audit.json` for the overlap-one dossier, `p2-02-independent-audit.jsonl` for the one-off overlap-two audit, and the other case logs from `completed-audits/`. For `p3-01-t`, it requires `p3-01-t.guard-reversal.jsonl` on the signed guard basis. Use `python -B status_check.py --derive-inventory` to print the independently regenerated inventory.
 
-## Release layout
+## Rebuild the release archives from a local campaign
 
 ~~~sh
 python -B status_check.py --require-final
