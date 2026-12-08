@@ -6,6 +6,9 @@
 \newtheorem{theorem}{Theorem}
 \newtheorem{lemma}{Lemma}
 \newtheorem{proposition}{Proposition}
+\newenvironment{proof}
+  {\par\noindent\textit{Proof.}\enspace\ignorespaces}
+  {\unskip\nobreak\hfill\ensuremath{\square}\par}
 \newcommand{\LRATCoverageStatus}{%
 All 23 normalized templates passed independent replay. The audit
 rebuilt DIMACS and checked LRAT for 37,956 pairs covering all 19,218
@@ -27,12 +30,14 @@ A tournament is \(k\)-universal when it contains an induced copy of every
 tournament on \(k\) vertices. We determine the minimum order for \(k=7\).
 The lower bound is computational. Every hypothetical thirteen-vertex
 \(7\)-universal tournament is equivalent to a completion of one of
-eleven anchor templates. Refining the
-largest templates gives twenty-three cases. A necessary-pattern sieve and
+eleven anchor templates. Refining the overlap-four templates gives
+twenty-three cases. A necessary-pattern sieve and
 an exact induced-subtournament count exclude all of them. An independent
-SAT computation yields LRAT certificates for the exclusion, with
-independent reconstruction of the formulas and certificate replay using
-Lean. Together with Verma's fourteen-vertex construction this gives
+SAT computation yields LRAT certificates for the exclusion. We
+independently reconstruct the DIMACS inputs and check their certificates
+with Lean. For four selected inputs, Lean also verifies the correspondence
+between the formula and the tournament constraints. Together with a
+known fourteen-vertex construction this gives
 \(t(7)=14\).
 \end{abstract}
 
@@ -43,23 +48,65 @@ injection of vertices preserving all arcs, so its image induces a copy
 of the pattern. Write \(t(k)\) for the least order of a tournament that
 contains every \(k\)-vertex tournament as an induced subtournament.
 
-Zhang and Szeider~\cite[Section~7.4.2]{zhang-szeider-2023} determined
-\(t(k)\) for \(k\leq 6\) and showed \(13\leq t(7)\leq 15\).
-Verma~\cite[Table~1]{verma-2026} later exhibited a fourteen-vertex
-construction, so that \(13\leq t(7)\leq 14\). The order-thirteen case was
-also the subject of the SAT experiments reported in~\cite{slopdealer-ml090}.
+This is the tournament version of the induced-universal graph problem
+studied by Rado~\cite{rado-1964} and Moon~\cite{moon-1965}. In the
+undirected problem, each pair of labels contributes one adjacency bit.
+For tournaments, it contributes one orientation bit. In either setting
+there are \(2^{\binom{k}{2}}\) labelled patterns, and each isomorphism
+type has at most \(k!\) labellings. A host on \(N\) vertices realizes at
+most \(\binom{N}{k}\) types. Thus universality requires
+\[
+  2^{\binom{k}{2}} \leq k!\binom{N}{k} \leq N^k,
+\]
+giving the lower bound \(N\geq 2^{(k-1)/2}\).
+
+For tournaments, Moon~\cite[Section~17, Theorem~25]{moon-1968} gave
+constructions of order \(O(k2^{k/2})\). Alon~\cite[Theorem~4.1]{alon-2017}
+proved that \(t(k)=(1+o(1))2^{(k-1)/2}\). His Theorem~1.1 gives the same
+leading asymptotic for the undirected problem. The exact finite orders
+can differ. For example, for six-vertex patterns the minimum orders are
+10 for tournaments and 14 for undirected graphs
+\cite[Table~1]{zhang-szeider-2023}.
+
+The exact values for tournaments through order six are
+\(t(1),\ldots,t(6)=1,2,4,5,8,10\). The first unresolved tournament
+entry in the table of Zhang and Szeider
+\cite[Table~1 and Section~7.4.2]{zhang-szeider-2023} was \(k=7\),
+with \(13\leq t(7)\leq 15\). Zhang's July 2026 supplementary archive
+contains a fourteen-vertex witness~\cite{zhang-artifact-2026-v1}.
+Verma~\cite[Table~1]{verma-2026} gives a different fourteen-vertex
+witness, which we use for the upper bound. These constructions leave
+the order-thirteen case to decide.
+
+At order thirteen there are \(\binom{13}{7}=1716\) seven-subsets for the
+456 required types. The counting condition therefore leaves room for
+all types, and the task is to determine whether their embeddings can
+coexist in one host. A labelled search starts with \(2^{78}\) possible
+orientations. Zhang and Szeider~\cite[Section~7.4.2]{zhang-szeider-2023}
+used SAT and symmetry reduction to divide the search into templates.
+Zhang's updated archive~\cite{zhang-artifact-2026-v2} provides the
+order-thirteen templates and documents the timeout for the corresponding
+decision problem. The order-thirteen SAT experiments in
+\cite{slopdealer-ml090} also left the case unresolved. We derive a set of cases from
+two required seven-vertex tournaments and use placement constraints to
+rule out every completion, by both exhaustive enumeration and independent
+SAT certification.
 
 \begin{theorem}
 The minimum order of a \(7\)-universal tournament is \(14\).
 \end{theorem}
 
-The upper bound follows from Verma's construction. To prove the lower
+\begin{proof}
+The upper bound follows from Verma's construction~\cite[Table~1]{verma-2026}.
+To prove the lower
 bound it suffices to exclude order thirteen. If a universal host existed
 on fewer than thirteen vertices, adjoining vertices with arbitrary arc
 directions would preserve the induced copies already present. The
 reduction in Section~\ref{sec:cases} supplies the cases used by both
 the exhaustive enumeration in Section~\ref{sec:enumeration} and the
 independent SAT certificate proof in Section~\ref{sec:lrat-certificate}.
+Both computations exclude order thirteen.
+\end{proof}
 
 \input{case-reduction}
 \input{enumeration}
@@ -85,6 +132,27 @@ The LRAT certificates, selected cover, and audit logs are available in
 the \href{https://github.com/Yanze6767/tournament-universal-7/releases/tag/lrat-certificates-v1}{versioned certificate release}.
 Its archive index identifies the ZIP parts by case and SHA-256. Inputs
 for both computations can be regenerated from the repository.
+
+\section{Conclusion and verification boundary}
+\label{sec:verification-boundary}
+
+The exclusion of order thirteen and the known construction at order
+fourteen give \(t(7)=14\). The SAT route combines three ingredients.
+Every hypothetical universal host falls under a template, guard and
+signed subcube in the checked cover. Its arcs and placement witnesses
+would satisfy the corresponding DIMACS formula. The checked LRAT
+certificate makes that formula unsatisfiable.
+
+\paragraph{Trust basis.}
+The Lean proof of template coverage uses five finite computations with
+\texttt{decide +native}. The selected archive contains 37,944 certificates
+checked with Lean's LRAT checker. The concrete correspondence between the
+DIMACS inputs and their tournament constraints was checked by independent
+Python reconstruction, and Lean checked this correspondence directly
+for four selected flat inputs. The Lean theorem
+\texttt{minimum\_order7\_of\_no13} gives the exact minimum from the
+premise that no thirteen-vertex universal host exists. The computational
+arguments supply that premise.
 
 \section*{Disclosure of AI assistance}
 

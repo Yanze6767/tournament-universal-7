@@ -458,7 +458,8 @@ def main():
     inventory_args = sub.add_parser("inventory")
     inventory_args.add_argument("output",type=Path)
     args = parser.parse_args()
-    assert __debug__, "run with assertions enabled"
+    if not __debug__:
+        raise RuntimeError("run with assertions enabled")
     if args.command == "audit" and (args.workers < 1 or (args.limit is not None and args.limit < 1)):
         parser.error("audit limits must be positive")
     if args.command == "audit" and args.gaps and args.require_complete:

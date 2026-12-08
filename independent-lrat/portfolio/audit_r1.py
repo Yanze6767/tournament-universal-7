@@ -153,7 +153,8 @@ def main():
     parser.add_argument("campaign",type=Path)
     parser.add_argument("--checker",type=Path)
     args = parser.parse_args()
-    assert __debug__, "run with assertions enabled"
+    if not __debug__:
+        raise RuntimeError("run with assertions enabled")
     started = perf_counter()
     data = json.loads(args.portfolio.read_text(encoding="utf-8"))
     fixed = {(a,b):value for a,b,value in data["fixed"]}

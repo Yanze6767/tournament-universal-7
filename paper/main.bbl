@@ -1,4 +1,10 @@
-\begin{thebibliography}{1}
+\begin{thebibliography}{10}
+
+\bibitem{alon-2017}
+Noga Alon.
+\newblock Asymptotically optimal induced universal graphs.
+\newblock {\em Geometric and Functional Analysis}, 27(1):1--32, 2017.
+\newblock \url{https://doi.org/10.1007/s00039-017-0396-9}.
 
 \bibitem{cruz-filipe-et-al-2017}
 Lu{\'i}s Cruz-Filipe, Marijn J.~H. Heule, Warren~A. {Hunt, Jr.}, Matt Kaufmann,
@@ -15,12 +21,31 @@ Leonardo de~Moura and Sebastian Ullrich.
   pages 625--635, 2021.
 \newblock \url{https://doi.org/10.1007/978-3-030-79876-5_37}.
 
+\bibitem{moon-1965}
+J.~W. Moon.
+\newblock On minimal {$n$}-universal graphs.
+\newblock {\em Proceedings of the Glasgow Mathematical Association},
+  7(1):32--33, 1965.
+\newblock \url{https://doi.org/10.1017/S2040618500035139}.
+
+\bibitem{moon-1968}
+J.~W. Moon.
+\newblock {\em Topics on Tournaments}.
+\newblock Holt, Rinehart and Winston, New York, 1968.
+\newblock \url{https://www.gutenberg.org/ebooks/42833}.
+
 \bibitem{pollitt-fleury-biere-2023}
 Florian Pollitt, Mathias Fleury, and Armin Biere.
 \newblock Faster {LRAT} checking than solving with {CaDiCaL}.
 \newblock In {\em 26th International Conference on Theory and Applications of
   Satisfiability Testing}, volume 271 of {\em LIPIcs}, pages 21:1--21:12, 2023.
 \newblock \url{https://doi.org/10.4230/LIPIcs.SAT.2023.21}.
+
+\bibitem{rado-1964}
+Richard Rado.
+\newblock Universal graphs and universal functions.
+\newblock {\em Acta Arithmetica}, 9(4):331--340, 1964.
+\newblock \url{https://doi.org/10.4064/aa-9-4-331-340}.
 
 \bibitem{slopdealer-mf197}
 {Slop Dealer Research}.
@@ -40,6 +65,20 @@ Florian Pollitt, Mathias Fleury, and Armin Biere.
 Harshit Verma.
 \newblock A new upper bound for 7-universal tournaments, 2026.
 \newblock arXiv:2610.06891v2. \url{https://arxiv.org/abs/2610.06891v2}.
+
+\bibitem{zhang-artifact-2026-v1}
+Tianwei Zhang.
+\newblock Supplementary material for paper {Searching for Smallest Universal
+  Graphs and Tournaments with SAT}.
+\newblock Zenodo, version 1, July 2026.
+\newblock \url{https://doi.org/10.5281/zenodo.21264795}.
+
+\bibitem{zhang-artifact-2026-v2}
+Tianwei Zhang.
+\newblock Supplementary material for paper {Searching for Smallest Universal
+  Graphs and Tournaments with SAT}.
+\newblock Zenodo, version 2, November 2026.
+\newblock \url{https://doi.org/10.5281/zenodo.24141795}.
 
 \bibitem{zhang-szeider-2023}
 Tianwei Zhang and Stefan Szeider.

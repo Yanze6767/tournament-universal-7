@@ -13,16 +13,24 @@ SAT templates. It proves completeness of the overlap enumeration and the
 extension of the partial anchor labeling to a permutation. Five finite
 checks of the orbit witnesses and template data use compiled evaluation.
 Their generated axioms appear separately in Lean's axiom report.
-The independent SAT templates use cyclic trace
-representatives \(000,001,011,111\).
+The two implementations choose cyclic trace representatives independently.
+The C++ enumeration uses \(000,100,110,111\), and the SAT generator uses
+\(000,001,011,111\). Each list represents the same four orbits under
+rotation of the outside triangle, one for each number of \(1\) bits.
 
 \paragraph{Necessary constraints.}
-For a fixed partial orientation \(B\), use a Boolean variable for each host arc and add unit clauses for its prescribed directions. A placement of a seven-vertex type \(Q\) is a conjunction \(T\) of signed arc literals consistent with \(B\). To require \(Q\), introduce auxiliary variables \(s_T\) and the clauses
+For a fixed partial orientation \(B\), use a Boolean variable for each host arc and add unit clauses for its prescribed directions. A placement of a seven-vertex type \(Q\) extending \(B\) gives a conjunction \(T\) of signed literals on the arcs left free by \(B\). To require \(Q\), introduce auxiliary variables \(s_T\) and the clauses
 \[
     \bigvee_{T} s_T,\qquad
     \lnot s_T \lor \ell \quad (\ell\in T).
 \]
 Every completion containing \(Q\) satisfies these clauses after setting each \(s_T\) to the truth value of \(T\). Thus a universal completion extends to a model even when the formula imposes only a subset of the required types. An empty placement family gives an empty clause. Placements realized in one host agree on every common arc, so pairwise support pruning preserves every actual witness. Grouping terms by their first literal preserves the disjunction. An additional clause over host arcs is justified when it contains a literal from every compatible placement of a required type. A certificate of unsatisfiability for the resulting necessary conditions excludes the universal completions of \(B\).
+
+A satisfiable result in the solver logs establishes feasibility of the
+listed necessary constraints only. Such branches remained open for
+stronger type constraints or further subdivision along free arcs.
+The final cover consists entirely of regions with checked UNSAT
+certificates.
 
 \paragraph{Coverage.}
 A required type can supply a covering family of subcases. Each subcase fixes the literals of one of its compatible placements. Every universal completion realizes at least one such placement. For symmetry reductions, the checker verifies that each compatible placement leads to a listed subcase by a relabeling, possibly with arc reversal, that preserves the parent template. These transformations preserve universality. For each listed guard, the union of the certified regions must contain every assignment to its free arcs. A region specifies orientations for a subset of those arcs. Regions can overlap and use different split variables. Each can use its own subset of required types in its SAT formula.
@@ -39,7 +47,7 @@ The replay runs the checker as a compiled Lean executable and relies on the
 Lean compiler and runtime. The proof-producing solver and the C++ search
 are outside the soundness argument.
 
-The auxiliary-variable construction, preservation of witnesses under support pruning, and the guard and binary coverage implications are proved in Lean. The guard verifier checked the 19,218 initial guards for all 23 SAT templates against the mandatory placement families. The split checker certifies coverage for lists of signed subcubes. An independent implementation rebuilds the DIMACS clauses and checks their hashes against the certificate manifests. This audit supplies the link between the concrete DIMACS files and their combinatorial constraints for the main replay.
+The auxiliary-variable construction, preservation of witnesses under support pruning, and the guard and binary coverage implications are proved in Lean. All selected generic receipts use unpruned placement families. The guard verifier checked the 19,218 initial guards for all 23 SAT templates against the mandatory placement families. The split checker certifies coverage for lists of signed subcubes. An independent implementation rebuilds the DIMACS clauses and checks their hashes against the certificate manifests. This audit supplies the link between the concrete DIMACS files and their combinatorial constraints for the main replay.
 
 For flat, unpruned formulas, a further Lean checker can verify this link
 for an individual DIMACS and LRAT pair. It recovers the selector terms,
